@@ -1,0 +1,225 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --muted: #475569; /* slightly darker muted for readability */
+  --text: #0f1722; /* stronger primary text for contrast */
+  --border: #e6e9ee;
+  --accent: #2563eb;
+  --success: #16a34a;
+  --error: #ef4444;
+  --radius: 10px;
+
+  /* category & priority accent colors (minimal, muted tints) */
+  --cat-food-bg: rgba(239,68,68,0.08);
+  --cat-food: #b91c1c;
+  --cat-places-bg: rgba(34,197,94,0.08);
+  --cat-places: #15803d;
+  --cat-work-bg: rgba(37,99,235,0.08);
+  --cat-work: #1d4ed8;
+  --cat-activities-bg: rgba(245,158,11,0.08);
+  --cat-activities: #b45309;
+  --cat-assign-bg: rgba(249,115,22,0.08);
+  --cat-assign: #c2410c;
+  --cat-personal-bg: rgba(236,72,153,0.08);
+  --cat-personal: #be185d;
+
+  --pri-low-bg: rgba(16,185,129,0.08);
+  --pri-low: #059669;
+  --pri-med-bg: rgba(250,204,21,0.08);
+  --pri-med: #b45309;
+  --pri-high-bg: rgba(239,68,68,0.08);
+  --pri-high: #b91c1c;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: var(--bg);
+  color: var(--text);
+  margin: 18px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.dark {
+  background: #0b1220;
+  color: #e6eef8;
+}
+
+.container {
+  max-width: 980px;
+  width: 94%;
+  margin: 22px auto;
+  background: var(--surface);
+  padding: 20px 20px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+body.dark .container { background: #0f1724; color: #e6eef8; border-color: rgba(255,255,255,0.06); }
+
+form, .task-controls {
+  margin: 16px 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 140px 110px 90px;
+  gap: 10px;
+}
+
+@media (max-width: 720px) { form { grid-template-columns: 1fr; } }
+
+form input, form select, form button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); color: var(--text); background: transparent; }
+
+input, select, button { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; transition: all 0.12s ease; color: var(--text); background: transparent; }
+
+button { background: transparent; border: 1px solid var(--border); color: var(--text); cursor: pointer; font-weight: 600; }
+button:hover { background: rgba(0,0,0,0.04); }
+
+/* Controls row (search, filter, export) alignment */
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0;
+}
+.controls input[type="text"] {
+  flex: 1 1 320px;
+  min-width: 180px;
+}
+.controls select, .controls button {
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+/* Ensure form controls match height with controls row */
+input, select, button { min-height: 40px; }
+
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.primary:hover { filter: brightness(0.96); }
+
+/* placeholders and form text */
+input::placeholder, textarea::placeholder { color: #9aa4b2; }
+
+/* ensure main text elements are high contrast */
+.task-text { color: var(--text); }
+.task-meta { color: var(--muted); }
+.category-badge, .priority-badge { color: var(--text); background: transparent; border: 1px solid var(--border); }
+#task-counter { color: var(--muted); font-weight:600; margin-top:6px; }
+
+/* dark mode overrides for text readability and tint adjustments */
+body.dark {
+  --text: #e6eef8;
+  --muted: #9aa4b2;
+  --surface: #0f1724;
+  --border: rgba(255,255,255,0.06);
+  --accent: #4f46e5;
+  /* stronger tints for badges in dark mode */
+  --cat-food-bg: rgba(239,68,68,0.14);
+  --cat-places-bg: rgba(34,197,94,0.12);
+  --cat-work-bg: rgba(99,102,241,0.12);
+  --cat-activities-bg: rgba(245,158,11,0.12);
+  --cat-assign-bg: rgba(249,115,22,0.12);
+  --cat-personal-bg: rgba(236,72,153,0.12);
+  --pri-low-bg: rgba(16,185,129,0.12);
+  --pri-med-bg: rgba(250,204,21,0.12);
+  --pri-high-bg: rgba(239,68,68,0.12);
+}
+
+body.dark input, body.dark select, body.dark button {
+  color: var(--text);
+  border-color: var(--border);
+  background: transparent;
+}
+body.dark button:hover { background: rgba(255,255,255,0.03); }
+
+/* Ensure select dropdown items are high-contrast and readable */
+select, select option, select optgroup {
+  color: var(--text) !important;
+  background: var(--surface) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+
+/* Dark-mode specific dropdown readability */
+body.dark select, body.dark option, body.dark optgroup {
+  color: var(--text) !important;
+  background: var(--surface) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+
+/* For better visibility of selected/hovered options in some engines */
+select option:checked, select option:hover {
+  color: var(--text) !important;
+  background: rgba(0,0,0,0.06) !important;
+}
+
+#dark-mode-toggle { background: transparent; border: 1px solid var(--border); }
+#dark-mode-toggle:hover { background: rgba(0,0,0,0.03); }
+
+#export-btn { border-color: var(--success); color: var(--success); }
+#export-btn:hover { background: rgba(22,163,74,0.06); }
+
+.timer-btn { border-color: var(--border); }
+.delete-btn { border-color: var(--error); color: var(--error); }
+.delete-btn:hover { background: rgba(239,68,68,0.06); }
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+li {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.completed .task-text { text-decoration: line-through; color: var(--muted); }
+
+.category-badge, .priority-badge { margin-left: 8px; padding: 4px 8px; border-radius: 6px; font-size: 0.75em; font-weight: 600; background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+.category-Food { background: #ff6b6b; color: white; }
+.category-Places { background: #4ecdc4; color: white; }
+.category-Work { background: #45b7d1; color: white; }
+.category-Activities { background: #f9ca24; color: black; }
+.category-Assignments { background: #f0932b; color: white; }
+.category-Personals { background: #eb4d4b; color: white; }
+
+/* override previous bright colors with minimal tints using variables */
+.category-Food { background: var(--cat-food-bg); color: var(--cat-food); }
+.category-Places { background: var(--cat-places-bg); color: var(--cat-places); }
+.category-Work { background: var(--cat-work-bg); color: var(--cat-work); }
+.category-Activities { background: var(--cat-activities-bg); color: var(--cat-activities); }
+.category-Assignments { background: var(--cat-assign-bg); color: var(--cat-assign); }
+.category-Personals { background: var(--cat-personal-bg); color: var(--cat-personal); }
+
+.priority-Low { background: #a8dadc; color: black; }
+.priority-Medium { background: #ffd166; color: black; }
+.priority-High { background: #ef476f; color: white; }
+
+.priority-Low { background: var(--pri-low-bg); color: var(--pri-low); }
+.priority-Medium { background: var(--pri-med-bg); color: var(--pri-med); }
+.priority-High { background: var(--pri-high-bg); color: var(--pri-high); }
+
+#notification { margin: 1rem 0; padding: 0.75rem; border-radius: 8px; text-align: center; opacity: 0; visibility: hidden; transition: opacity 0.18s ease, visibility 0.18s ease; cursor: pointer; border: 1px solid var(--border); background: rgba(0,0,0,0.02); color: var(--text); }
+
+#notification.hidden { opacity: 0; visibility: hidden; }
+#notification.visible { opacity: 1; visibility: visible; }
+
+#notification.success { border-color: var(--success); color: var(--success); background: rgba(22,163,74,0.06); }
+#notification.error { border-color: var(--error); color: var(--error); background: rgba(239,68,68,0.04); }
+
+/* small helpers */
+.task-row { display:flex; align-items:center; gap:8px; }
+.task-text { font-size: 1rem; font-weight: 600; }
+.task-meta { display:flex; gap:10px; align-items:center; color:var(--muted); font-size:0.9rem; }
+
+/* timer controls aligned */
+.timer-controls { display:flex; gap:8px; align-items:center; }
+.timer-display { font-weight:700; color:var(--muted); margin-right:6px; }
+
+@media (max-width: 640px) {
+  .container { padding: 18px; }
+  .task-meta { display:none; }
+  form { gap: 10px; }
+  li { grid-template-columns: 1fr; }
+}
